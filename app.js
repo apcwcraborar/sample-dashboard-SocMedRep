@@ -1,5 +1,5 @@
 const OFFICIAL = { label: "COMELEC — Official website", url: "https://comelec.gov.ph/" };
-const NOAI = { assisted: false, tool: "None", use: "No AI tool was used for this report." };
+const NOAI = { assisted: false, tool: "None", use: "" };
 
 // NOTE: originalUrl values are placeholders. Replace with real post links if needed.
 const reports = [
@@ -16,7 +16,7 @@ const reports = [
     originalUrl: "https://www.facebook.com/",
     engagement: { likes: "2,481", shares: "1,206", comments: "384", views: "41,200" },
     sources: [OFFICIAL, { label: "COMELEC — Voter information", url: "https://comelec.gov.ph/" }],
-    ai: { assisted: true, tool: "Gemini", use: "Flagged unusual voting-hour language and grouped matching reports. A human fact-checker is reviewing the claim." }
+    ai: { assisted: true, tool: "Gemini", use: "flagging voting-hour language and grouping matching reports" }
   },
   {
     id: "RPT-0247", platform: "TikTok",
@@ -31,7 +31,7 @@ const reports = [
     originalUrl: "https://www.tiktok.com/",
     engagement: { likes: "8,912", shares: "4,107", comments: "1,536", views: "212,000" },
     sources: [OFFICIAL, { label: "COMELEC — Voter registration information", url: "https://comelec.gov.ph/" }],
-    ai: { assisted: true, tool: "Gemini", use: "Transcribed the video and matched its claim to official guidance. The final rating was reviewed by an editor." }
+    ai: { assisted: true, tool: "Gemini", use: "video transcription and matching the claim to official guidance" }
   },
   {
     id: "RPT-0246", platform: "X",
@@ -61,7 +61,7 @@ const reports = [
     originalUrl: "https://www.instagram.com/",
     engagement: { likes: "5,608", shares: "1,944", comments: "812", views: "97,300" },
     sources: [OFFICIAL, { label: "COMELEC — Election calendar", url: "https://comelec.gov.ph/" }],
-    ai: { assisted: true, tool: "Gemini", use: "Compared the posted dates with the official calendar. A human reviewer confirmed the result." }
+    ai: { assisted: true, tool: "Gemini", use: "comparing the posted dates with the official calendar" }
   },
   {
     id: "RPT-0244", platform: "YouTube",
@@ -91,7 +91,7 @@ const reports = [
     originalUrl: "https://www.reddit.com/",
     engagement: { likes: "407", shares: "85", comments: "166", views: "6,800" },
     sources: [OFFICIAL, { label: "COMELEC — Voter information", url: "https://comelec.gov.ph/" }],
-    ai: { assisted: true, tool: "Gemini", use: "Clustered similar location reports and summarized missing evidence. No location was treated as confirmed by the AI." }
+    ai: { assisted: true, tool: "Gemini", use: "clustering similar location reports" }
   }
 ];
 
@@ -178,6 +178,9 @@ function renderReports() {
 
 function openReport(r) {
   const row = (k, v) => `<div class="detail-row"><span>${k}</span><strong>${v}</strong></div>`;
+  const aiText = r.ai.assisted
+    ? `AI Tool: ${r.ai.tool} (used for ${r.ai.use}).`
+    : "No AI tool was used. This report was reviewed by a human.";
   dialogContent.innerHTML = `
     <div class="dialog-head">
       <div>
@@ -202,7 +205,8 @@ function openReport(r) {
           ${row("Platform", `${platformIcons[r.platform]} ${r.platform}`)}
           ${row("Posted", `${formatDate(r.postedAt)}, ${formatTime(r.postedAt)}`)}
           ${row("Reported", `${formatDate(r.reportedAt)}, ${formatTime(r.reportedAt)}`)}
-          ${row("Source", r.reporter)}
+          ${row("Reported by", r.reporter)}
+          ${row("Source", `<a href="${r.originalUrl}" target="_blank" rel="noopener noreferrer">Original Post Link ↗</a>`)}
         </div>
         <div class="impact"><h3>Potential impact</h3><p>${r.impact}</p></div>
         <div class="side-panel"><h3>Engagement</h3><div class="stats">
@@ -215,11 +219,10 @@ function openReport(r) {
       <div class="sources-block">
         <h3>Official sources</h3>
         <ul>${r.sources.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label} ↗</a></li>`).join("")}</ul>
-        <a class="orig-link" href="${r.originalUrl}" target="_blank" rel="noopener noreferrer">Original Post Link ↗</a>
       </div>
       <div class="ai-note" role="note">
-        <h3>ⓘ AI assistance disclaimer</h3>
-        <p><strong>${r.ai.assisted ? "AI-assisted" : "Not AI-assisted"}${r.ai.assisted ? ` · Tool: ${r.ai.tool}` : ""}.</strong> ${r.ai.use}</p>
+        <h3>ⓘ Disclaimer</h3>
+        <p>${aiText}</p>
       </div>
     </div>`;
   dialogContent.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
