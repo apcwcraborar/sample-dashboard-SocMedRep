@@ -120,6 +120,17 @@ function renderMetrics() {
   document.querySelector("#section-count").textContent = reports.length;
 }
 
+function renderStatusBars() {
+  const counts = statuses.map((s) => [s, reports.filter((r) => r.status === s).length]);
+  const max = Math.max(...counts.map(([, n]) => n), 1);
+  document.querySelector("#status-bars").innerHTML = counts.map(([s, n]) => `
+    <div class="bar-row">
+      <span class="bar-label">${s}</span>
+      <div class="bar-track"><div class="bar-fill bar-${statusClass(s)}" style="width:${(n / max) * 100}%"></div></div>
+      <strong class="bar-count">${n}</strong>
+    </div>`).join("");
+}
+
 function renderFilterOptions() {
   statuses.forEach((s) => {
     const o = document.createElement("option");
@@ -218,6 +229,7 @@ function openReport(r) {
 }
 
 renderMetrics();
+renderStatusBars();
 renderFilterOptions();
 renderReports();
 searchInput.addEventListener("input", renderReports);
