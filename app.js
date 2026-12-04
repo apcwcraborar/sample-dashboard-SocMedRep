@@ -1,117 +1,101 @@
+const OFFICIAL = { label: "COMELEC — Official website", url: "https://comelec.gov.ph/" };
+const NOAI = { assisted: false, tool: "None", use: "No AI tool was used for this report." };
+
+// NOTE: originalUrl values are placeholders. Replace with real post links if needed.
 const reports = [
   {
-    id: "RPT-0248",
-    platform: "Facebook",
+    id: "RPT-0248", platform: "Facebook",
     title: "Polling places will close at 2 PM on election day",
     summary: "A widely shared post claims voting hours have been shortened nationwide.",
-    description: "The post says all polling places will close at 2 PM and urges voters to arrive early. It includes a cropped graphic styled like an official announcement, but does not name a source or link to a notice.",
-    status: "Under verification",
-    classification: "Voting Procedures",
-    urgency: "High",
-    reportedAt: "2026-11-18T10:42:00",
-    engagement: { likes: "2,481", shares: "1,206", comments: "384" },
-    sources: [
-      { label: "COMELEC — Official website", url: "https://comelec.gov.ph/" },
-      { label: "COMELEC — Voter information", url: "https://comelec.gov.ph/" }
-    ],
-    ai: { assisted: true, use: "Flagged unusual voting-hour language, grouped matching reports, and surfaced likely source material. A human fact-checker is reviewing the claim." }
+    claim: "The post says all polling places will close at 2 PM and urges voters to arrive early. It uses a cropped graphic styled like an official announcement but names no source.",
+    verified: "No official notice shows a change in voting hours. Voting hours are announced by COMELEC through its official channels.",
+    action: "Check official COMELEC channels for voting hours before sharing the post.",
+    impact: "High. Voters may leave early or skip voting because of the wrong closing time.",
+    status: "Under verification", classification: "Voting Procedures", urgency: "High",
+    postedAt: "2026-11-18T08:30:00", reportedAt: "2026-11-18T10:42:00", reporter: "Citizen report via hotline",
+    originalUrl: "https://www.facebook.com/",
+    engagement: { likes: "2,481", shares: "1,206", comments: "384", views: "41,200" },
+    sources: [OFFICIAL, { label: "COMELEC — Voter information", url: "https://comelec.gov.ph/" }],
+    ai: { assisted: true, tool: "Gemini", use: "Flagged unusual voting-hour language and grouped matching reports. A human fact-checker is reviewing the claim." }
   },
   {
-    id: "RPT-0247",
-    platform: "TikTok",
+    id: "RPT-0247", platform: "TikTok",
     title: "New voter registration is open on election day",
     summary: "A short video says voters can register at any polling place on election day.",
-    description: "The creator tells viewers who are not on the voters list to register at the polling place on election day. The current registration period and eligibility rules are published by the election commission; the video does not cite them.",
-    status: "False",
-    classification: "Voter Eligibility",
-    urgency: "Critical",
-    reportedAt: "2026-11-18T09:15:00",
-    engagement: { likes: "8,912", shares: "4,107", comments: "1,536" },
-    sources: [
-      { label: "COMELEC — Official website", url: "https://comelec.gov.ph/" },
-      { label: "COMELEC — Voter registration information", url: "https://comelec.gov.ph/" }
-    ],
-    ai: { assisted: true, use: "Transcribed the video, matched its registration claim to official guidance, and highlighted the relevant dates. The final rating was reviewed by an editor." }
+    claim: "The creator tells viewers who are not on the voters list to register at the polling place on election day. The video does not cite any official rule.",
+    verified: "Voter registration is closed on election day. Registration periods and eligibility rules are published by COMELEC.",
+    action: "Confirm your registration status through COMELEC before election day. Do not share the video.",
+    impact: "Critical. Unregistered voters may go to polling places and be turned away.",
+    status: "False", classification: "Voter Eligibility", urgency: "Critical",
+    postedAt: "2026-11-17T20:10:00", reportedAt: "2026-11-18T09:15:00", reporter: "Monitoring team",
+    originalUrl: "https://www.tiktok.com/",
+    engagement: { likes: "8,912", shares: "4,107", comments: "1,536", views: "212,000" },
+    sources: [OFFICIAL, { label: "COMELEC — Voter registration information", url: "https://comelec.gov.ph/" }],
+    ai: { assisted: true, tool: "Gemini", use: "Transcribed the video and matched its claim to official guidance. The final rating was reviewed by an editor." }
   },
   {
-    id: "RPT-0246",
-    platform: "X",
+    id: "RPT-0246", platform: "X",
     title: "Official advisory announces a change to ballot colors",
     summary: "An account shares an alleged election advisory with an unfamiliar ballot design.",
-    description: "A post attributes a new ballot color scheme to the election commission and asks voters to share the advisory. The attached image has no verifiable document number or matching publication on the official website.",
-    status: "Misleading",
-    classification: "Fake Official Advisories",
-    urgency: "Medium",
-    reportedAt: "2026-11-17T16:08:00",
-    engagement: { likes: "1,273", shares: "693", comments: "201" },
-    sources: [
-      { label: "COMELEC — Official website", url: "https://comelec.gov.ph/" },
-      { label: "COMELEC — Announcements", url: "https://comelec.gov.ph/" }
-    ],
-    ai: { assisted: false, use: "This report was reviewed without AI assistance." }
+    claim: "A post attributes a new ballot color scheme to the election commission and asks voters to share it. The image has no document number.",
+    verified: "No matching advisory exists on the official COMELEC website.",
+    action: "Do not share. Check the COMELEC announcements page for real advisories.",
+    impact: "Medium. It may confuse voters and make real ballots look fake.",
+    status: "Misleading", classification: "Fake Official Advisories", urgency: "Medium",
+    postedAt: "2026-11-17T14:00:00", reportedAt: "2026-11-17T16:08:00", reporter: "Citizen report via form",
+    originalUrl: "https://x.com/",
+    engagement: { likes: "1,273", shares: "693", comments: "201", views: "18,900" },
+    sources: [OFFICIAL, { label: "COMELEC — Announcements", url: "https://comelec.gov.ph/" }],
+    ai: NOAI
   },
   {
-    id: "RPT-0245",
-    platform: "Instagram",
-    title: "Candidate endorses a campaign giveaway",
-    summary: "A sponsored-looking post offers cash prizes in exchange for voter details.",
-    description: "The post uses a candidate's name and portrait to promote a giveaway that requests personal information. The campaign's public channels have not confirmed the promotion, and the account handle differs from the verified account.",
-    status: "Accurate",
-    classification: "Digital Impersonation",
-    urgency: "High",
-    reportedAt: "2026-11-17T13:26:00",
-    engagement: { likes: "5,608", shares: "1,944", comments: "812" },
-    sources: [
-      { label: "COMELEC — Official website", url: "https://comelec.gov.ph/" },
-      { label: "National Privacy Commission — Online safety", url: "https://privacy.gov.ph/" }
-    ],
-    ai: { assisted: true, use: "Helped compare account names and image variants to find likely impersonation. The report's classification and evidence were confirmed by a human reviewer." }
+    id: "RPT-0245", platform: "Instagram",
+    title: "Fake schedule of election activities circulating online",
+    summary: "A post claims a changed schedule of election activities. COMELEC debunks the fake schedule of activities.",
+    claim: "The post shows a calendar with moved dates for election activities and tells voters to follow it. The account is not an official COMELEC account.",
+    verified: "COMELEC has debunked this schedule. The official schedule of activities is published on its website.",
+    action: "Follow only the schedule posted by COMELEC and report the post.",
+    impact: "High. Voters and volunteers may miss real activities because of wrong dates.",
+    status: "False", classification: "Fake Official Advisories", urgency: "High",
+    postedAt: "2026-11-17T11:15:00", reportedAt: "2026-11-17T13:26:00", reporter: "Monitoring team",
+    originalUrl: "https://www.instagram.com/",
+    engagement: { likes: "5,608", shares: "1,944", comments: "812", views: "97,300" },
+    sources: [OFFICIAL, { label: "COMELEC — Election calendar", url: "https://comelec.gov.ph/" }],
+    ai: { assisted: true, tool: "Gemini", use: "Compared the posted dates with the official calendar. A human reviewer confirmed the result." }
   },
   {
-    id: "RPT-0244",
-    platform: "YouTube",
+    id: "RPT-0244", platform: "YouTube",
     title: "Old results graphic presented as a live update",
     summary: "A reposted results graphic is circulating without its original date or context.",
-    description: "The video presents an archived election results graphic as if it were a current live count. The figures belong to a previous election cycle, and the original publication date was removed from the repost.",
-    status: "Outdated",
-    classification: "Election Results",
-    urgency: "Low",
-    reportedAt: "2026-11-16T08:54:00",
-    engagement: { likes: "924", shares: "318", comments: "142" },
-    sources: [
-      { label: "COMELEC — Official website", url: "https://comelec.gov.ph/" },
-      { label: "COMELEC — Election results", url: "https://comelec.gov.ph/" }
-    ],
-    ai: { assisted: false, use: "This report was reviewed without AI assistance." }
+    claim: "The video presents an archived results graphic as a current live count. The original publication date was removed from the repost.",
+    verified: "The figures belong to a previous election cycle. Official results are published by COMELEC.",
+    action: "Check official COMELEC results pages for current counts.",
+    impact: "Low. It may mislead viewers about who is leading.",
+    status: "Outdated", classification: "Election Results", urgency: "Low",
+    postedAt: "2026-11-16T06:30:00", reportedAt: "2026-11-16T08:54:00", reporter: "Citizen report via form",
+    originalUrl: "https://www.youtube.com/",
+    engagement: { likes: "924", shares: "318", comments: "142", views: "12,400" },
+    sources: [OFFICIAL, { label: "COMELEC — Election results", url: "https://comelec.gov.ph/" }],
+    ai: NOAI
   },
   {
-    id: "RPT-0243",
-    platform: "Reddit",
+    id: "RPT-0243", platform: "Reddit",
     title: "A viral claim about voting locations",
     summary: "A community post lists locations that cannot yet be matched to an official notice.",
-    description: "The post lists several purported voting locations but gives no precinct numbers or official source. The information is not yet independently confirmed, so readers should check their assigned polling place through official election channels.",
-    status: "Inconclusive",
-    classification: "Voting Location",
-    urgency: "Medium",
-    reportedAt: "2026-11-15T12:11:00",
-    engagement: { likes: "407", shares: "85", comments: "166" },
-    sources: [
-      { label: "COMELEC — Official website", url: "https://comelec.gov.ph/" },
-      { label: "COMELEC — Voter information", url: "https://comelec.gov.ph/" }
-    ],
-    ai: { assisted: true, use: "Clustered similar location reports and summarized the missing evidence for the reviewer. No location was treated as confirmed by the AI." }
+    claim: "The post lists several purported voting locations with no precinct numbers or official source.",
+    verified: "The locations could not be confirmed. Assigned polling places are listed through official election channels.",
+    action: "Check your assigned polling place through COMELEC before going.",
+    impact: "Medium. Voters may go to the wrong place.",
+    status: "Inconclusive", classification: "Voting Location", urgency: "Medium",
+    postedAt: "2026-11-15T09:40:00", reportedAt: "2026-11-15T12:11:00", reporter: "Monitoring team",
+    originalUrl: "https://www.reddit.com/",
+    engagement: { likes: "407", shares: "85", comments: "166", views: "6,800" },
+    sources: [OFFICIAL, { label: "COMELEC — Voter information", url: "https://comelec.gov.ph/" }],
+    ai: { assisted: true, tool: "Gemini", use: "Clustered similar location reports and summarized missing evidence. No location was treated as confirmed by the AI." }
   }
 ];
 
-const platformIcons = {
-  Facebook: "f",
-  Instagram: "◎",
-  Threads: "@",
-  Reddit: "●",
-  X: "𝕏",
-  TikTok: "♪",
-  YouTube: "▶"
-};
+const platformIcons = { Facebook: "f", Instagram: "◎", Threads: "@", Reddit: "●", X: "𝕏", TikTok: "♪", YouTube: "▶" };
 const statuses = ["Unverified", "Under verification", "Accurate", "False", "Misleading", "Outdated", "Satire/Parody", "Inconclusive"];
 const reportList = document.querySelector("#report-list");
 const searchInput = document.querySelector("#search-input");
@@ -121,115 +105,115 @@ const dialogContent = document.querySelector("#dialog-content");
 const dateFormatter = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" });
 const timeFormatter = new Intl.DateTimeFormat("en", { hour: "numeric", minute: "2-digit" });
 
-function statusClass(status) {
-  return `status-${status.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`;
-}
-
-function urgencyClass(urgency) {
-  return `urgency-${urgency.toLowerCase()}`;
-}
-
-function formatDate(value) {
-  return dateFormatter.format(new Date(value));
-}
-
-function formatTime(value) {
-  return timeFormatter.format(new Date(value));
-}
+const statusClass = (s) => `status-${s.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`;
+const urgencyClass = (u) => `urgency-${u.toLowerCase()}`;
+const formatDate = (v) => dateFormatter.format(new Date(v));
+const formatTime = (v) => timeFormatter.format(new Date(v));
 
 function renderMetrics() {
-  const latest = reports.reduce((newest, report) => report.reportedAt > newest.reportedAt ? report : newest, reports[0]);
-  const completed = reports.filter(({ status }) => !["Unverified", "Under verification"].includes(status)).length;
-  const pending = reports.filter(({ status }) => status === "Under verification").length;
+  const latest = reports.reduce((n, r) => (r.reportedAt > n.reportedAt ? r : n), reports[0]);
   document.querySelector("#total-count").textContent = reports.length;
-  document.querySelector("#verified-count").textContent = completed;
-  document.querySelector("#pending-count").textContent = pending;
+  document.querySelector("#verified-count").textContent = reports.filter((r) => !["Unverified", "Under verification"].includes(r.status)).length;
+  document.querySelector("#pending-count").textContent = reports.filter((r) => r.status === "Under verification").length;
   document.querySelector("#latest-date").textContent = formatDate(latest.reportedAt);
   document.querySelector("#latest-time").textContent = `${formatTime(latest.reportedAt)} · Most recent report`;
-  document.querySelector("#nav-count").textContent = reports.length;
   document.querySelector("#section-count").textContent = reports.length;
-  document.querySelector("#today-label").textContent = dateFormatter.format(new Date());
 }
 
 function renderFilterOptions() {
-  statuses.forEach((status) => {
-    const option = document.createElement("option");
-    option.value = status;
-    option.textContent = status;
-    statusFilter.append(option);
+  statuses.forEach((s) => {
+    const o = document.createElement("option");
+    o.value = o.textContent = s;
+    statusFilter.append(o);
   });
 }
 
-function makeReportCard(report) {
+function makeReportCard(r) {
   const card = document.createElement("article");
   card.className = "report-card";
+  card.tabIndex = 0;
+  card.setAttribute("aria-label", `${r.platform} report: ${r.title}. ${r.status}.`);
   card.innerHTML = `
     <div class="claim-block">
-      <div class="claim-topline"><span class="platform-icon platform-${report.platform.toLowerCase()}" aria-label="${report.platform}">${platformIcons[report.platform]}</span><span class="platform-name">${report.platform}</span><span class="platform-name">·</span><span class="platform-name">${report.id}</span></div>
-      <div class="claim-title">${report.title}</div>
-      <div class="claim-summary">${report.summary}</div>
-      <a class="source-preview" href="${report.sources[0].url}" target="_blank" rel="noopener noreferrer">${report.sources.length} source link${report.sources.length === 1 ? "" : "s"} ↗</a>
+      <div class="claim-topline"><span class="platform-icon" aria-label="${r.platform}">${platformIcons[r.platform]}</span><span>${r.platform} · ${r.id}</span></div>
+      <div class="claim-title">${r.title}</div>
+      <div class="claim-summary">${r.summary}</div>
+      <a class="source-preview" href="${r.sources[0].url}" target="_blank" rel="noopener noreferrer">${r.sources.length} source links ↗</a>
     </div>
-    <div class="report-status-block"><span class="field-label">Verification status</span><span class="status-badge ${statusClass(report.status)}">${report.status}</span></div>
-    <div class="report-category-block"><span class="field-label">Classification</span><div class="classification-text">${report.classification}</div></div>
-    <div class="report-urgency-block"><span class="field-label">Urgency</span><span class="urgency-badge ${urgencyClass(report.urgency)}">${report.urgency}</span></div>
-    <div class="report-date-block"><span class="field-label">Reported</span><div class="report-date">${formatDate(report.reportedAt)}<span>${formatTime(report.reportedAt)}</span></div></div>
-    <button class="open-report" type="button" aria-label="View details for ${report.id}" title="View report details">›</button>
-  `;
-  card.querySelector(".open-report").addEventListener("click", () => openReport(report));
-  card.addEventListener("click", (event) => {
-    if (!event.target.closest("button, a")) openReport(report);
-  });
-  card.tabIndex = 0;
-  card.setAttribute("aria-label", `${report.platform} report: ${report.title}. ${report.status}. Activate to view details.`);
-  card.addEventListener("keydown", (event) => {
-    if (event.target === card && ["Enter", " "].includes(event.key)) {
-      event.preventDefault();
-      openReport(report);
-    }
+    <div><span class="field-label">Verification status</span><span class="status-badge ${statusClass(r.status)}">${r.status}</span></div>
+    <div><span class="field-label">Classification</span><div class="classification-text">${r.classification}</div></div>
+    <div><span class="field-label">Urgency</span><span class="urgency-badge ${urgencyClass(r.urgency)}">${r.urgency}</span></div>
+    <div><span class="field-label">Reported</span><div class="report-date">${formatDate(r.reportedAt)}<span>${formatTime(r.reportedAt)}</span></div></div>
+    <button class="view-btn" type="button" aria-label="View details for ${r.id}">View details</button>`;
+  card.querySelector(".view-btn").addEventListener("click", () => openReport(r));
+  card.addEventListener("click", (e) => { if (!e.target.closest("button, a")) openReport(r); });
+  card.addEventListener("keydown", (e) => {
+    if (e.target === card && ["Enter", " "].includes(e.key)) { e.preventDefault(); openReport(r); }
   });
   return card;
 }
 
 function renderReports() {
-  const query = searchInput.value.trim().toLowerCase();
-  const selectedStatus = statusFilter.value;
-  const visible = reports.filter((report) => {
-    const matchesStatus = selectedStatus === "all" || report.status === selectedStatus;
-    const searchable = [report.id, report.platform, report.title, report.summary, report.classification, report.status, report.urgency].join(" ").toLowerCase();
-    return matchesStatus && searchable.includes(query);
+  const q = searchInput.value.trim().toLowerCase();
+  const sel = statusFilter.value;
+  const visible = reports.filter((r) => {
+    const text = [r.id, r.platform, r.title, r.summary, r.classification, r.status, r.urgency].join(" ").toLowerCase();
+    return (sel === "all" || r.status === sel) && text.includes(q);
   });
   reportList.replaceChildren(...visible.map(makeReportCard));
   document.querySelector("#empty-state").hidden = visible.length > 0;
   document.querySelector("#section-count").textContent = visible.length;
 }
 
-function openReport(report) {
+function openReport(r) {
+  const row = (k, v) => `<div class="detail-row"><span>${k}</span><strong>${v}</strong></div>`;
   dialogContent.innerHTML = `
     <div class="dialog-head">
-      <div><div class="dialog-kicker">${report.id} · REPORTED ${formatDate(report.reportedAt)} AT ${formatTime(report.reportedAt)}</div><h2 id="dialog-title">${report.title}</h2></div>
+      <div>
+        <div class="dialog-kicker">${r.id} · REPORTED ${formatDate(r.reportedAt)} AT ${formatTime(r.reportedAt)}</div>
+        <h2 id="dialog-title">${r.title}</h2>
+        <div class="dialog-badges">
+          <span class="chip">${r.classification}</span>
+          <span class="urgency-badge ${urgencyClass(r.urgency)}">${r.urgency} urgency</span>
+          <span class="status-badge ${statusClass(r.status)}">${r.status}</span>
+        </div>
+      </div>
       <button class="dialog-close" type="button" aria-label="Close report details">×</button>
     </div>
     <div class="dialog-body">
-      <div class="dialog-meta">
-        <span class="platform-icon platform-${report.platform.toLowerCase()}" aria-label="${report.platform}">${platformIcons[report.platform]}</span>
-        <span class="platform-name">${report.platform}</span>
-        <span class="status-badge ${statusClass(report.status)}">${report.status}</span>
-        <span class="urgency-badge ${urgencyClass(report.urgency)}">${report.urgency} urgency</span>
+      <div>
+        <div class="block"><h3>Claim</h3><p>${r.claim}</p></div>
+        <div class="block"><h3>Verified information</h3><p>${r.verified}</p></div>
+        <div class="block action"><h3>Recommended action</h3><p>${r.action}</p></div>
       </div>
-      <section class="detail-section"><h3>Full description</h3><p>${report.description}</p></section>
-      <section class="detail-section"><h3>Classification</h3><p>${report.classification}</p></section>
-      <section class="detail-section"><h3>Post engagement</h3><div class="detail-grid">
-        <div class="detail-stat"><span>Likes / reactions</span><strong>${report.engagement.likes}</strong></div>
-        <div class="detail-stat"><span>Shares / reposts</span><strong>${report.engagement.shares}</strong></div>
-        <div class="detail-stat"><span>Comments</span><strong>${report.engagement.comments}</strong></div>
-      </div></section>
-      <section class="detail-section"><h3>Verified sources</h3><ul class="source-list">${report.sources.map(({ label, url }) => `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join("")}</ul></section>
-      <section class="detail-section ai-note"><h3>${report.ai.assisted ? "✦ AI-assisted review" : "Human-led review"}</h3><p>${report.ai.use}</p></section>
-    </div>
-  `;
+      <div>
+        <div class="side-panel"><h3>Details</h3>
+          ${row("Platform", `${platformIcons[r.platform]} ${r.platform}`)}
+          ${row("Posted", `${formatDate(r.postedAt)}, ${formatTime(r.postedAt)}`)}
+          ${row("Reported", `${formatDate(r.reportedAt)}, ${formatTime(r.reportedAt)}`)}
+          ${row("Source", r.reporter)}
+        </div>
+        <div class="impact"><h3>Potential impact</h3><p>${r.impact}</p></div>
+        <div class="side-panel"><h3>Engagement</h3><div class="stats">
+          <div class="stat"><span>Likes</span><strong>${r.engagement.likes}</strong></div>
+          <div class="stat"><span>Comments</span><strong>${r.engagement.comments}</strong></div>
+          <div class="stat"><span>Shares</span><strong>${r.engagement.shares}</strong></div>
+          <div class="stat"><span>Views</span><strong>${r.engagement.views}</strong></div>
+        </div></div>
+      </div>
+      <div class="sources-block">
+        <h3>Official sources</h3>
+        <ul>${r.sources.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label} ↗</a></li>`).join("")}</ul>
+        <a class="orig-link" href="${r.originalUrl}" target="_blank" rel="noopener noreferrer">Original Post Link ↗</a>
+      </div>
+      <div class="ai-note" role="note">
+        <h3>ⓘ AI assistance disclaimer</h3>
+        <p><strong>${r.ai.assisted ? "AI-assisted" : "Not AI-assisted"}${r.ai.assisted ? ` · Tool: ${r.ai.tool}` : ""}.</strong> ${r.ai.use}</p>
+      </div>
+    </div>`;
   dialogContent.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
   dialog.showModal();
+  dialog.scrollTop = 0;
   dialog.querySelector(".dialog-close").focus();
 }
 
@@ -238,6 +222,4 @@ renderFilterOptions();
 renderReports();
 searchInput.addEventListener("input", renderReports);
 statusFilter.addEventListener("change", renderReports);
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
-});
+dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
