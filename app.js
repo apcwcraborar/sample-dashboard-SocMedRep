@@ -179,7 +179,7 @@ function renderReports() {
 function openReport(r) {
   const row = (k, v) => `<div class="detail-row"><span>${k}</span><strong>${v}</strong></div>`;
   const aiText = r.ai.assisted
-    ? `AI Tool: ${r.ai.tool} (used for ${r.ai.use}).`
+    ? `AI tool ${r.ai.tool} is used for ${r.ai.use}.`
     : "No AI tool was used. This report was reviewed by a human.";
   dialogContent.innerHTML = `
     <div class="dialog-head">
